@@ -1,79 +1,274 @@
 # Paint for macOS
 
-An independent macOS drawing application inspired by the dark Windows 11 Paint interface. Built with Swift, AppKit, WebKit and an offline HTML Canvas editor. No Node.js, Electron, external backend or account is required by the macOS app.
+**Simple. Creative. Familiar. Built for Mac.**
 
-**Version:** 1.0.7 · **Target:** macOS 13 Ventura or later · **Architecture:** Apple Silicon + Intel (universal build target).
+Paint for macOS is a lightweight desktop drawing and image-editing application inspired by the familiar Windows 11 Paint experience. It brings essential painting tools, shapes, layers and image-editing features to a native macOS window, with a clean dark interface and an entirely local editing workflow.
 
-![Editor preview](preview.png)
+![Version](https://img.shields.io/badge/version-1.0.0-blue) ![macOS](https://img.shields.io/badge/macOS-13.0%2B-lightgrey) ![Universal Binary](https://img.shields.io/badge/Universal%20Binary-arm64%20%7C%20x86__64-blueviolet) ![Swift](https://img.shields.io/badge/Swift-AppKit%20%2B%20WebKit-F05138)
+
+**Apple Silicon & Intel · Offline editing · No account required**
+
+![Paint for macOS v1.0.0 running in Dark Mode on macOS](docs/images/paint-macos.webp)
+
+*Paint for macOS v1.0.0 — dark ribbon interface and native macOS window controls.*
+
+## Overview
+
+Paint for macOS is designed for quick sketches, annotations, basic image editing and everyday creative work. Its familiar ribbon organizes tools into Selection, Image, Tools, Brushes, Shapes, Colors and Layers, making it easy to start drawing without a complicated workflow.
+
+The application uses Swift, AppKit and the system WebKit engine. No Electron runtime, external server or cloud AI service is required for core editing.
 
 ## Features
 
-- Independent shape outline size (1, 3, 5, 8 px) via the Shapes ribbon Size menu. The left slider only adjusts freehand tool size and is disabled while a shape is selected. Switching tools preserves both settings. Every shape gesture captures the selected ribbon width once, and the preview and committed outline use that same width. Shape geometry is generated directly in canvas pixels, independently of stroke width.
+### Drawing & Painting
 
-- Rotation and flip affect existing artwork only; subsequent drawing uses normal canvas coordinates on every layer. Shapes remain aligned with the live preview.
+- Pencil, eraser, fill bucket, eyedropper and magnifier.
+- Nine brush presets with adjustable freehand size and opacity.
+- White canvas background and layer-aware erasing.
+- Primary and secondary color sampling using the eyedropper.
+- Accurate drawing coordinates after rotating or flipping an image.
 
-- Native AppKit title bar with a broad draggable area, system traffic-light controls and standard macOS window resizing. The drawing canvas and ribbon remain interactive and do not move the window. The title tracks the document name and unsaved changes.
+### Shapes & Colors
 
-- Arrow-bearing ribbon controls and nested Save as / Zoom menus open only on click or keyboard activation. Click again, click outside, or press Escape to close.
-- All eight canvas handles support independent width/height adjustment without image scaling; the opposite edge stays fixed during the preview.
-- Dark ribbon with File, Edit and View menus; Selection, Image, Tools, Brushes, Shapes, Colors and Layers sections.
-- Pencil, eraser, flood fill, color picker, magnifier, and nine brush presets. Adjustable brush size and opacity. Erase to white on the bottom layer; erase to transparency on upper layers to reveal underlying content. Erasing uses full opacity. The editing canvas is white even where the underlying pixels are transparent; PNG and supported WebP export retain actual transparent pixels (for example after background removal).
-- Eyedropper: select the tool under Fill, then left-click the visible canvas to sample Color 1 or right-click to sample Color 2. It returns to the previous painting tool, or Pencil if no painting tool was active.
-- 23 shape presets, outline and fill settings, two active colors, 20 standard colors and 10 custom slots. Hex and RGB color editor.
-- Rectangle/free-form selection, select all, invert, transparent selection, cut/copy/paste, move selection, crop, rotate, flip, resize, skew and canvas resize handles.
-- Raster text with font, size, bold, italic, underline, strike-through, alignment and optional background.
-- Multiple layers, visibility, reordering, duplication, renaming and deletion; undo/redo. Projects use the independent `.paintproj` JSON format to retain layers.
-- Open images, import onto layers, export PNG, JPEG and BMP; WebP where WebKit supports encoding. Native macOS file panels, clipboard, print, share, desktop wallpaper and full screen are implemented in the wrapper.
-- Rulers, gridlines, zoom, thumbnail and toolbar/status bar visibility.
-- Offline background removal using connected corner-color tolerance, not AI segmentation.
+- 23 built-in shapes, including geometric shapes, lines, curves, arrows, stars and callouts.
+- Customizable outline and fill styles.
+- Independent shape outline thickness: 1, 3, 5 or 8 px.
+- Separate size controls for pencil, brush and eraser tools.
+- Primary and secondary colors, 20 standard colors and 10 custom color slots.
+- Custom color editing with RGB and HEX values.
 
-## Build the DMG on your Mac
+### Selection & Image Editing
 
-1. Install Xcode Command Line Tools if needed: `xcode-select --install`.
-2. Extract the source ZIP, open Terminal in the extracted `Paint-macOS` folder, and run:
+- Rectangular and free-form selection, select all, invert and transparent selection.
+- Cut, copy, paste, move and crop selected content.
+- Rotate by 90°, 180° or a custom angle; flip horizontally or vertically.
+- Resize and skew images with optional aspect-ratio locking in the resize dialog.
+- Eight independent canvas resize handles for free resizing without stretching existing artwork.
+- Offline color-based background removal for solid or near-solid backgrounds.
+
+### Layers & Editing History
+
+- Create, rename, duplicate, reorder, hide and delete layers.
+- Undo and redo editing operations.
+- Save editable multilayer projects in `.paintproj` format.
+- Export flattened artwork in supported image formats.
+
+### Native macOS Experience
+
+- Native window controls and improved title-bar dragging.
+- Click-triggered ribbon dropdown menus.
+- Native open and save dialogs, clipboard integration, printing and sharing.
+- Set an image as the desktop wallpaper.
+- Full-screen editing and an unsaved-change indicator in the window title.
+
+### Workspace Customization
+
+- Zoom from 10% to 800%, fit to window and actual-size viewing.
+- Rulers, gridlines and thumbnail preview.
+- Live cursor coordinates and canvas dimensions in the status bar.
+- Independent canvas width and height adjustment.
+
+## Text Formatting
+
+Add text directly to the canvas with customizable formatting.
+
+| Option | Support |
+| --- | --- |
+| Font | Font family and size |
+| Style | Bold, italic, underline and strikethrough |
+| Alignment | Left, center and right |
+| Colors | Text color and optional background |
+
+Text is rasterized when committed to a layer.
+
+## File Compatibility
+
+| Format | Open | Save / Export | Description |
+| --- | :---: | :---: | --- |
+| PNG | Yes | Yes | Lossless image, supports transparency |
+| JPEG / JPG | Yes | Yes | Common flattened image format |
+| BMP | Yes | Yes | Bitmap image |
+| WebP | Conditional | Conditional | Depends on system WebKit support |
+| `.paintproj` | Yes | Yes | Editable multilayer Paint project |
+
+Other images may open if supported by the system image decoder. Standard image exports flatten layers; use `.paintproj` to preserve them.
+
+## Installation
+
+1. Open the **Releases** section of this repository.
+2. Download `Paint-macOS-v1.0.0-universal.dmg` once the release asset is available.
+3. Open the DMG and drag **Paint.app** into the **Applications** folder.
+4. Eject the disk image and launch Paint from Applications.
+
+> **Note:** The default build is ad-hoc signed and is not Apple-notarized. Gatekeeper may block it. For public distribution, a Developer ID-signed and notarized build is recommended.
+
+## System Requirements
+
+| Requirement | Specification |
+| --- | --- |
+| Operating system | macOS 13 Ventura or later (build target) |
+| Apple Silicon | arm64 |
+| Intel | x86_64 |
+| Architecture | Universal Binary build target |
+| Internet connection | Not required for core editing |
+
+## Keyboard Shortcuts
+
+### File & Editing
+
+| Shortcut | Action |
+| --- | --- |
+| `⌘ N` | New image |
+| `⌘ O` | Open image or project |
+| `⌘ S` | Save |
+| `⇧ ⌘ S` | Save project |
+| `⌘ P` | Print |
+| `⌘ Z` | Undo |
+| `⇧ ⌘ Z` | Redo |
+| `⌘ X` | Cut |
+| `⌘ C` | Copy |
+| `⌘ V` | Paste |
+| `⌘ A` | Select all |
+| `⇧ ⌘ X` | Crop selection |
+
+### Tools & View
+
+| Shortcut | Action |
+| --- | --- |
+| `P` | Pencil |
+| `B` | Brush |
+| `F` | Fill |
+| `E` | Eraser |
+| `I` | Eyedropper |
+| `T` | Text |
+| `S` | Selection |
+| `Z` | Magnifier |
+| `⌘ 0` | Fit to window |
+| `⌘ 1` | Actual size |
+| `⌘ R` | Toggle rulers |
+| `⌘ G` | Toggle gridlines |
+| `Esc` | Dismiss menu or cancel canvas resizing |
+
+Single-letter shortcuts apply when the editor has focus and you are not typing in a text field.
+
+## Settings & Controls
+
+Paint provides its editing controls directly in the ribbon and workspace rather than requiring a separate settings window.
+
+| Control | Purpose |
+| --- | --- |
+| Left-hand slider | Adjust freehand drawing size |
+| Shapes Size dropdown | Set independent shape outline thickness |
+| Shape outline and fill | Customize shape appearance |
+| Color editor | Select RGB / HEX colors |
+| View menu | Configure rulers, gridlines and workspace visibility |
+| Status bar | Adjust zoom and monitor image dimensions |
+
+## Privacy
+
+- No account or cloud AI service required.
+- Core drawing and editing run locally on your Mac.
+- Image and project files are saved to locations you choose.
+- No external backend is required.
+- Sharing uses macOS system integration when explicitly requested.
+
+## Technology Stack
+
+| Component | Technology |
+| --- | --- |
+| Desktop application | Swift |
+| Native interface | AppKit |
+| Editor runtime | WebKit / WKWebView |
+| User interface | HTML, CSS and JavaScript |
+| Rendering | HTML Canvas 2D |
+| Project format | Local JSON-based `.paintproj` |
+| Distribution | Universal macOS application and DMG |
+
+## Build from Source
+
+### Prerequisites
+
+- A Mac with Xcode Command Line Tools.
+- macOS SDK supporting the project's deployment target.
+
+Install the command-line tools if needed:
+
+```bash
+xcode-select --install
+```
+
+### Build the Application
+
+From the root of the repository, run:
 
 ```bash
 bash scripts/build-dmg.sh
 ```
 
-The script compiles both CPU architectures, combines them into one executable, packages `Paint.app`, signs it ad hoc by default, creates a compressed DMG with an Applications shortcut, verifies the disk image and writes a SHA-256 checksum.
+The script compiles both architectures, creates the universal app bundle, signs the application and packages it into a DMG with a SHA-256 checksum.
 
-Expected output after a successful build:
+### Build Output
 
 ```text
 build/Paint.app
-dist/Paint-macOS-v1.0.7-universal.dmg
-dist/Paint-macOS-v1.0.7-universal.dmg.sha256
+dist/Paint-macOS-v1.0.0-universal.dmg
+dist/Paint-macOS-v1.0.0-universal.dmg.sha256
 ```
 
-Open the DMG and drag Paint to Applications. An ad-hoc-signed build is **not notarized**. Gatekeeper may block it; for a public release, sign and notarize the build using your own Apple Developer ID rather than weakening macOS security. The script supports `SIGN_IDENTITY` and `NOTARY_PROFILE` environment variables (a configured notarytool keychain profile). Example:
+Verify the checksum:
+
+```bash
+cd dist
+shasum -a 256 -c Paint-macOS-v1.0.0-universal.dmg.sha256
+```
+
+## GitHub Actions
+
+The included `.github/workflows/release.yml` workflow automatically builds the universal macOS application and DMG on a macOS runner.
+
+- Use **Actions → Build macOS DMG → Run workflow** to build manually.
+- Push a version tag matching `Info.plist`, such as `v1.0.0`, to publish a GitHub release and attach the DMG and checksum after a successful build.
+
+## Signing & Notarization
+
+The default build uses ad-hoc signing. For a Developer ID-signed and notarized release, configure a valid certificate and a `notarytool` keychain profile, then run:
 
 ```bash
 SIGN_IDENTITY='Developer ID Application: YOUR NAME (TEAMID)' \
 NOTARY_PROFILE='YOUR_NOTARY_PROFILE' bash scripts/build-dmg.sh
 ```
 
-The project does not include an Apple signing certificate or Apple account credentials.
+Signing credentials are not included. GitHub Actions requires separate credential configuration for notarized builds.
 
-## Build and publish on GitHub
+## Project Structure
 
-Upload **all contents** of this directory to your GitHub repository, including `.github/workflows/release.yml`. The Actions workflow uses a macOS runner, builds the app and DMG, and uploads the DMG and checksum as a workflow artifact. Pushing a matching version tag additionally creates or updates a GitHub Release using `RELEASE_NOTES.md`.
-
-```bash
-git add .
-git commit -m "Release Paint for macOS v1.0.7"
-git tag v1.0.7
-git push origin HEAD
-git push origin v1.0.7
+```text
+Paint-macOS/
+├── Sources/
+│   └── main.swift             # Native macOS application
+├── Web/
+│   ├── index.html             # Editor interface
+│   ├── style.css              # Ribbon and workspace styling
+│   ├── app.js                 # Drawing and editing engine
+│   ├── icon.png
+│   └── icon.svg
+├── scripts/
+│   └── build-dmg.sh           # Build and packaging script
+├── tests/                    # Browser regression tests
+├── docs/
+│   └── images/
+│       └── paint-macos.webp   # macOS application screenshot
+├── .github/
+│   └── workflows/
+│       └── release.yml        # Automated release builds
+├── Info.plist
+├── README.md
+└── RELEASE_NOTES.md
 ```
 
-You can also manually run **Actions → Build macOS DMG → Run workflow** to build before publishing a tag. If you use another default branch, `git push origin HEAD` pushes the current branch. On an existing repository, review conflicts before merging. The included workflow does not configure signing credentials; builds are ad-hoc signed by default.
+## Testing
 
-## Browser preview and testing
-
-Open `Web/index.html` in a browser, or use a local static server: `python3 -m http.server 8000 --directory Web`. The preview uses the actual editor assets, but native open/save dialogs, system sharing, wallpaper and clipboard integration require the macOS wrapper.
-
-Optional browser test:
+Optional browser regression tests are included. Install Playwright and Chromium, then run:
 
 ```bash
 python3 -m pip install playwright
@@ -86,47 +281,35 @@ python3 tests/shape_size.py
 python3 tests/shape_switch.py
 ```
 
-Tested in headless Chromium: Copilot controls and menu removed, independent offline background removal and undo retained; pencil, undo/redo, base and upper-layer erasing, white background, left/right eyedropper sampling, hidden-layer sampling, click-only dropdowns and nested submenus, shapes, selection/crop, resize, layers, custom colors, fill, rotation and project export. The mock-native browser test also verifies that the duplicate title strip is hidden, the menu remains at the top of the content area, and filename/dirty-state updates are sent without duplicate messages. All eight canvas handles were tested for expansion and shrinking at 100% and 150% zoom, with unscaled multilayer pixels, undo/redo, Escape cancellation, and size limits. The v1.0.5 transformation regression test reproduced the original misplaced pencil stroke before the fix. After the fix, 42 combinations of seven rotation/flip scenarios, three zoom levels (67%, 100%, 150%), and base/upper layers passed with actual pointer drawing, shape preview/commit, erasing, color sampling and undo/redo. In v1.0.6 the shape-size test reproduced the shared-size bug on v1.0.5 and passed all eight size/zoom combinations after the fix. For v1.0.7, the shape-size suite and four existing regression suites passed again. The new shape-switch suite passed 64 comparisons of preview and committed pixels after moving the pencil or brush slider between 1 and 100: all 23 shapes at the default 5 px without opening the Size menu, plus line, rectangle and ellipse at 1, 3 and 8 px. The reported residual issue was not reproduced on Chromium; the updated code adds stronger isolation and avoids scaled path transforms. For optional WebKit testing, install Playwright WebKit and run `PAINT_TEST_ENGINE=webkit python3 tests/shape_switch.py`. JavaScript and shell syntax checks passed; Swift syntax was checked in the previous release. The source was created in a Linux environment: AppKit/WebKit compilation, actual macOS rendering, native clipboard/print/share, code signing, notarization, and the DMG install were **not** verified. Run the GitHub workflow and test on a Mac before publishing as a stable build.
+Previous development builds passed browser regression coverage. Final native macOS compilation, system integrations and DMG installation should be verified before public distribution.
 
-## macOS window interaction checks
+## Release History
 
-After building, verify on a Mac:
+| Version | Description |
+| --- | --- |
+| v1.0.0 | Initial public release, consolidating the drawing tools, layers, image editing and stability improvements from development builds. |
 
-- Drag from the title, empty areas to its left/right, and near the upper corners (excluding the resize border and traffic-light buttons). The window should follow the pointer.
-- Drag the actual side/bottom/top resize border and corners to resize instead of moving the window.
-- Double-click the title bar and confirm the configured macOS title-bar behavior. Test minimize, zoom/full screen and close controls.
-- Draw, erase, click menus and resize the canvas; none of these actions should drag the app window.
-- Open or save a file and edit it; the native title should reflect the document name and unsaved `*` marker.
-- Repeat with a maximized window, on multiple displays if available, and after exiting full screen.
+See [RELEASE_NOTES.md](RELEASE_NOTES.md) for the complete release information.
 
-The native title bar replaces the previous HTML title strip on macOS; its height and title alignment follow the operating system rather than the reference screenshot. The browser preview retains its original HTML title strip. Native window interaction must be tested on macOS.
+## Known Limitations
 
-## Differences from the reference
+- Paint for macOS is an independent recreation, not a direct port of Microsoft Paint. Some brush effects and interactions differ.
+- Background removal is color-based, not AI segmentation.
+- Canvas size is limited to 8,192 pixels per side and 16 megapixels total, with up to 40 layers.
+- Text and shapes become raster content when committed.
+- WebP support depends on the system WebKit engine.
+- Default builds are not Apple-notarized.
 
-This is a from-scratch recreation, not Microsoft's Paint source code or an exact binary port. Icons, system fonts, menus, brush rendering, selection semantics, ruler behavior and native dialogs are approximations. Microsoft Copilot, Cocreator, cloud AI and other proprietary services are not provided. The Copilot ribbon group, menu and availability dialog were removed in v1.0.3. The separate offline Remove Background tool remains in the Image group. The layer project format is not compatible with Microsoft Paint projects. No claim of exact visual or functional parity is made.
+## Contributions & Feedback
 
-Dragging a corner adjusts both dimensions independently; dragging an edge adjusts only that dimension. Resizing crops or extends the canvas rather than resampling the artwork. The workspace recenters the canvas when the drag finishes. The separate Resize and Skew dialog still has its optional Maintain aspect ratio checkbox.
+Bug reports, feature suggestions and feedback are welcome through the repository's **Issues** section. Please include your macOS version, processor architecture, application version, steps to reproduce the issue and screenshots where useful.
 
-Canvas limits: 8192 pixels per side, 16 megapixels total, up to 40 layers; memory usage increases with image dimensions, layers and history. Exporting an image flattens layers; save a `.paintproj` to keep layers editable.
+## License
 
-## Project structure
+No license file is included in the current source package. Refer to the repository owner's published license terms before redistributing or modifying the project.
 
-```text
-Sources/main.swift             AppKit/WKWebView host and native integrations
-Web/index.html                 Editor UI
-Web/style.css                  Dark ribbon and workspace styles
-Web/app.js                     Drawing, selection, layers, files, transforms
-Web/icon.svg / icon.png        Original app icon
-Info.plist                     App metadata and version
-scripts/build-dmg.sh           Universal macOS app and DMG build
-.github/workflows/release.yml   GitHub Actions release pipeline
-tests/smoke.py                 Optional browser smoke test
-tests/native_title.py          Mock-native title bridge test
-tests/canvas_resize.py         Eight-handle resize regression test
-tests/transform_drawing.py     Post-transform pointer alignment regression test
-tests/shape_size.py            Independent shape thickness regression test
-tests/shape_switch.py          Shape tool-switch regression test
-RELEASE_NOTES.md               GitHub release description
-```
+---
 
-Independent project, not affiliated with Microsoft or Apple. Review the project name, branding, and any rights required before public distribution.
+**Paint for macOS — Simple. Creative. Familiar. Built for Mac.**
+
+Paint for macOS is an independent application and is not affiliated with, endorsed by or sponsored by Microsoft or Apple.
