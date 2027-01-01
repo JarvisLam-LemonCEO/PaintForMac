@@ -12,6 +12,10 @@ Paint for macOS is a lightweight desktop drawing and image-editing application i
 
 **Apple Silicon & Intel · Offline editing · No account required**
 
+[![Download for macOS](https://img.shields.io/badge/Download%20for%20macOS-DMG-0078D4?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
+
+[Latest release](../../releases/latest) · [Installation guide](#installation)
+
 ![Paint for macOS v1.0.0 running in Dark Mode on macOS](docs/images/paint-macos.webp)
 
 *Paint for macOS v1.0.0 — dark ribbon interface and native macOS window controls.*
@@ -99,10 +103,25 @@ Other images may open if supported by the system image decoder. Standard image e
 
 ## Installation
 
-1. Open the **Releases** section of this repository.
-2. Download `Paint-macOS-v1.0.0-universal.dmg` once the release asset is available.
-3. Open the DMG and drag **Paint.app** into the **Applications** folder.
-4. Eject the disk image and launch Paint from Applications.
+### Download for macOS
+
+[![Download for macOS](https://img.shields.io/badge/Download%20for%20macOS-DMG-0078D4?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
+
+**macOS 13 Ventura or later · Apple Silicon & Intel · Universal DMG**
+
+- [View the latest GitHub release](../../releases/latest)
+- [Download Paint v1.0.0 (.dmg)](../../releases/download/v1.0.0/Paint-macOS-v1.0.0-universal.dmg)
+- [View all releases](../../releases)
+
+### Install on your Mac
+
+1. Open the [latest release](../../releases/latest) and expand **Assets**.
+2. Download the universal `.dmg` installer (`Paint-macOS-v1.0.0-universal.dmg` for v1.0.0).
+3. Open the downloaded DMG from your Downloads folder.
+4. Drag **Paint.app** into the **Applications** folder.
+5. Eject the disk image and launch **Paint** from Applications or Spotlight.
+
+No Xcode or source compilation is required when installing the prebuilt DMG. The download links become available after the corresponding GitHub release and DMG asset are published.
 
 > **Note:** The default build is ad-hoc signed and is not Apple-notarized. Gatekeeper may block it. For public distribution, a Developer ID-signed and notarized build is recommended.
 
