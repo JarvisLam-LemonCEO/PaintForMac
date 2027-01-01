@@ -1,4 +1,8 @@
-# Paint for macOS
+<p align="center">
+  <img src="docs/images/paint-icon.png" alt="Paint for macOS application icon" width="128" height="128" />
+</p>
+
+<h1 align="center">Paint for macOS</h1>
 
 **Simple. Creative. Familiar. Built for Mac.**
 
